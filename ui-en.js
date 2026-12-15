@@ -141,7 +141,6 @@ export const uiEnglish = {
   "实验方法": "Experimental Method",
   "阶段性结论": "Provisional Findings",
   "保管与复核附注": "Conservation & Verification Notes",
-  "取景说明 · 如何扶住边框": "Framing the Shot · How to Hold the Edge",
   "继续阅览": "Continue reading",
   "上一篇档案": "Previous File",
   "返回藏品目录": "Return to the Collection",

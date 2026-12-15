@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-4';
-import { artifacts, clues } from './research-data.js?v=c017-4';
-import { initLanguage, localize } from './i18n.js?v=c017-4';
-import { bindExperiment } from './experiment.js?v=c017-4';
-import { createFieldLog } from './field-log.js?v=c017-4';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-5';
+import { artifacts, clues } from './research-data.js?v=c017-5';
+import { initLanguage, localize } from './i18n.js?v=c017-5';
+import { bindExperiment } from './experiment.js?v=c017-5';
+import { createFieldLog } from './field-log.js?v=c017-5';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -189,7 +189,7 @@ function renderRecord(item) {
     ${item.id === 'camera'
       ? `<section class="research-block rescue-method"><h2>受困者解救记录</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">残留符号检索</a></nav></section>`
       : `${item.procedure?.length ? `<section class="research-block"><h2>实验方法</h2><ol>${item.procedure.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>` : ''}${item.conclusion ? `<section class="research-block"><h2>阶段性结论</h2><p>${escapeText(item.conclusion)}</p></section>` : ''}`}
-    <aside class="research-annotation"><span>${item.id === 'camera' ? '取景说明 · 如何扶住边框' : '保管与复核附注'}</span><p>${escapeText(item.annotation)}</p></aside>
+    ${item.annotation ? `<aside class="research-annotation"><span>保管与复核附注</span><p>${escapeText(item.annotation)}</p></aside>` : ''}
     ${item.id === 'camera' ? traceMarkup() : ''}
     <nav class="record-footer" aria-label="继续阅览"><a href="#archive/${previous.id}"><small>上一篇档案</small>${escapeText(previous.name)}</a><a href="#collection" class="return-catalogue">返回藏品目录</a><a href="#archive/${next.id}"><small>下一篇档案</small>${escapeText(next.name)}</a></nav>
   </div>`;

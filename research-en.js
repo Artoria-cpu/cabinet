@@ -31,10 +31,8 @@ export const artifactsEn = [
     ],
     rescue: [
       'The notes specify four new landscape photographs, one for each symbol. Each photograph is effective only at the spot where the corresponding mark was found, with the subject positioned and the camera angled as shown in the diagram.',
-      'Each photograph requires one new subject and a separate photographer. The diagrams refer to the subject’s own left and right hands. The edges are those seen through the viewfinder.',
-      'The symbol at each site must be copied onto the white border as soon as the print emerges. The old photograph must remain in place throughout. It must never be taken down or moved.'
-    ],
-    annotation: 'In the notes, the “frame” refers to the boundary visible in the viewfinder, which becomes the edge of the finished image. The subject extends a hand to the side shown. The photographer adjusts the framing until the fingertips just touch the edge and the entire hand remains visible. No physical frame is required.'
+      'Each photograph requires one new subject and a separate photographer. The diagrams refer to the subject’s own left and right hands. The edges are those seen through the viewfinder.'
+    ]
   },
   {
     id: 'david', number: 'S–004', name: 'Magical Statue', image: 'assets/david-statue-photo.jpg',
