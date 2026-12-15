@@ -32,8 +32,7 @@ export const artifactsEn = [
     rescue: [
       'Take one landscape photograph at each of the four spots where you found a symbol. Each shot only works at that exact spot, with the subject in the specified position and the camera at the specified angle.',
       'Ask a friend to take the photos. Only one new person should pose in each shot. Left and right hands are the subject’s own. Left and right edges are as seen through the viewfinder.',
-      'When you find the old photograph of the trapped person, include it clearly in the shot with the subject. Leave it exactly where it is. Do not take it down or move it.',
-      'As each print comes out, draw the symbol from that spot on its white border. Once you have all four, open the experiment below and compare the pairs of archive photos while your prints develop.'
+      'Mark the white border of each print with its symbol as soon as it develops. Leave the old photograph in place. Do not take it down or move it.'
     ],
     annotation: 'The edges you see through the viewfinder become the edges of the finished photo. To look as if you are holding the frame, reach out to the side indicated. The photographer adjusts the framing until your fingertips just touch the edge and your whole hand is visible. No physical frame is needed.'
   },

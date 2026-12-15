@@ -27,7 +27,7 @@ export function matchSpot(round, x, y, padding = 0) {
 }
 
 const initial = () => ({ stage:'intro', round:0, found:[] });
-const storageKey = 'cabinet-c017-study-v1';
+const storageKey = 'cabinet-c017-study-v2';
 let state = initial();
 try {
   const saved = JSON.parse(sessionStorage.getItem(storageKey));
@@ -92,7 +92,7 @@ function markPair(root, id) {
   });
 }
 
-export function bindExperiment(root, rescueDiagram) {
+export function bindExperiment(root) {
   function save(next) {
     state = next;
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* In-memory play */ }
@@ -129,10 +129,10 @@ export function bindExperiment(root, rescueDiagram) {
       case 'release':
         content = layout(stage === 'exchange' ? '交换' : '解除封印',
           stage === 'exchange'
-            ? '替身照留在相机旁。只排列四张救援照，按下方顺序对齐相邻的手。接通后，A 会回来，替身照里的人会留下。'
+            ? '替身照留在相机旁。只排列四张救援照，按连接图的顺序对齐相邻的手。接通后，A 会回来，替身照里的人会留下。'
             : '你终于明白，雕像里残留的魔力足以打开封印。把四张新相纸从左到右排好，让相邻画面里的手牵在一起。谁也不必留下。',
           button('joined','四张照片已连接'),
-          `<p class="study-order">门形　·　X　·　Z　·　△</p>${rescueDiagram()}`);
+          '<a class="study-reference" href="#connection">查看照片连接图</a>');
         break;
       case 'replaced':
       case 'freed':

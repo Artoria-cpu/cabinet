@@ -2,6 +2,9 @@ import { SYMBOLS, recognize } from './recognizer.js';
 import { artifacts, clues } from './research-data.js';
 import { initLanguage, localize } from './i18n.js';
 import { bindExperiment } from './experiment.js';
+import { createFieldLog } from './field-log.js';
+
+const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
 const $ = selector => document.querySelector(selector);
 const escapeText = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -25,9 +28,29 @@ function renderCatalogue() {
   localize($('#artifact-grid'));
 }
 
+function progressMarkup() {
+  return `<span class="log-count"><span>已查得线索</span> <b>${fieldLog.count} / ${fieldLog.total}</b>
+    <span class="log-marks" aria-hidden="true">${Array.from({length:fieldLog.total}, (_,i) => `<i class="${i<fieldLog.count ? 'recorded' : ''}"></i>`).join('')}</span>
+  </span>${fieldLog.complete ? '<a href="#connection">查看照片连接图</a>' : ''}`;
+}
+
+function revealConnection() {
+  if (!fieldLog.complete || $('#connection')) return;
+  $('.camera-index').insertAdjacentHTML('beforeend','<a href="#connection">查看照片连接图</a><a href="#experiment">影像比对实验</a>');
+  $('#trace').insertAdjacentHTML('afterend',`
+    <section id="connection" class="study-note" aria-labelledby="rescue-diagram-title">
+      <p class="study-order">门形　·　X　·　Z　·　△</p>
+      ${rescueDiagram()}
+    </section>
+    <section id="experiment" class="experiment" aria-labelledby="experiment-title"></section>`);
+  bindExperiment($('#experiment'));
+  localize($('#record-view'));
+}
+
 function traceMarkup() {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>按原来的方向画出现场的符号，查阅拍摄提示。拍完四张新照片后，趁相纸显影，翻到下方的实验记录。</p></div>
+    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>每次描摹一个现场符号，查阅对应的一条拍摄线索。集齐四个不同的符号后，照片连接图才会出现。</p></div>
+    <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
         <div class="drawing-top"><span>现场痕迹摹本</span><button type="button" id="mode-toggle" class="text-button">改用点阵描摹</button></div>
@@ -37,7 +60,7 @@ function traceMarkup() {
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">检索符号</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">尚未提交符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>匹配后可查看拍摄地点、取景角度与人物动作。</p><p class="clue-note">摹本仅用于比对研究档案，不代表现场拍摄或连接实验已经完成。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>匹配后可查看拍摄地点、取景角度与人物动作。</p><p class="clue-note">重复描摹同一个符号可以重看该条线索，进度只计一次。</p></aside>
     </div>
   </section>`;
 }
@@ -111,7 +134,10 @@ function showClue(id) {
     ${poseFigure(id)}
     <h4>有效地点与拍摄角度</h4><p>${escapeText(clue.angle)}</p>
     <h4>拍摄操作</h4><ol>${clue.steps.map(step => `<li>${escapeText(step)}</li>`).join('')}</ol>
-    <p class="clue-note">${escapeText(clue.note)}</p>`;
+    <p class="clue-note">${escapeText(clue.note)}</p>
+    <div class="clue-actions">${fieldLog.complete
+      ? '<a class="button primary" href="#connection">查看照片连接图</a>'
+      : '<button type="button" class="button" id="next-symbol">描摹下一个符号</button>'}</div>`;
 }
 
 function rescueDiagram() {
@@ -161,15 +187,15 @@ function renderRecord(item) {
     <section class="record-overview" aria-label="藏品资料"><figure class="record-figure">${figure}<figcaption>藏品图像 · ${escapeText(item.number)}</figcaption></figure><dl class="record-facts"><div><dt>档案编号</dt><dd>${escapeText(item.number)}</dd></div><div><dt>材质与形制</dt><dd>${escapeText(item.material)}</dd></div><div><dt>来源记录</dt><dd>${escapeText(item.source)}</dd></div><div><dt>研究状态</dt><dd>${escapeText(item.status)}</dd></div></dl></section>
     <section class="research-block"><h2>${item.id === 'camera' ? '异常能力' : '观察记录'}</h2><ol>${item.observations.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>
     ${item.id === 'camera'
-      ? `<section class="research-block rescue-method"><h2>被困者解救方法</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">残留符号检索</a><a href="#experiment">影像比对实验</a></nav></section>`
+      ? `<section class="research-block rescue-method"><h2>被困者解救方法</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">残留符号检索</a></nav></section>`
       : `${item.procedure?.length ? `<section class="research-block"><h2>实验方法</h2><ol>${item.procedure.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>` : ''}${item.conclusion ? `<section class="research-block"><h2>阶段性结论</h2><p>${escapeText(item.conclusion)}</p></section>` : ''}`}
     <aside class="research-annotation"><span>${item.id === 'camera' ? '取景说明 · 如何扶住边框' : '保管与复核附注'}</span><p>${escapeText(item.annotation)}</p></aside>
-    ${item.id === 'camera' ? traceMarkup() + '<section id="experiment" class="experiment" aria-labelledby="experiment-title"></section>' : ''}
+    ${item.id === 'camera' ? traceMarkup() : ''}
     <nav class="record-footer" aria-label="继续阅览"><a href="#archive/${previous.id}"><small>上一篇档案</small>${escapeText(previous.name)}</a><a href="#collection" class="return-catalogue">返回藏品目录</a><a href="#archive/${next.id}"><small>下一篇档案</small>${escapeText(next.name)}</a></nav>
   </div>`;
   if (item.id === 'camera') {
     bindTrace();
-    bindExperiment($('#experiment'), rescueDiagram);
+    revealConnection();
   }
   activeRecord = item.id;
   localize($('#record-view'));
@@ -220,9 +246,15 @@ function bindTrace() {
     const rect = canvas.getBoundingClientRect();
     return [Math.max(0,Math.min(600,(event.clientX-rect.left)*600/rect.width)),Math.max(0,Math.min(400,(event.clientY-rect.top)*400/rect.height))];
   }
+  function beginInput() {
+    if (!panel.querySelector('.clue-pose')) return;
+    clearDrawing();
+    setStatus('尚未提交符号。');
+  }
   canvas.addEventListener('pointerdown', event => {
     if (dotMode || activePointer !== null || event.button > 0) return;
     event.preventDefault();
+    beginInput();
     activePointer = event.pointerId;
     canvas.setPointerCapture(activePointer);
     currentStroke = [pointFromEvent(event)];
@@ -255,6 +287,13 @@ function bindTrace() {
     draw();
   }
   $('#clear-drawing').addEventListener('click', () => { clearDrawing();setStatus('描摹区域已清空，可提交新的符号。'); });
+  panel.addEventListener('click', event => {
+    if (!event.target.closest('#next-symbol')) return;
+    clearDrawing();
+    setStatus('尚未提交符号。');
+    (dotMode ? dots[0] : $('#mode-toggle')).focus({preventScroll:true});
+    trace.scrollIntoView({block:'start'});
+  });
   $('#undo-drawing').addEventListener('click', () => {
     panel.innerHTML = emptyPanel;
     if (dotMode && dotStroke?.length) {
@@ -270,6 +309,7 @@ function bindTrace() {
     const button = document.createElement('button');
     button.className = 'dot-point';button.type = 'button';button.setAttribute('aria-label',name);
     button.addEventListener('click', () => {
+      beginInput();
       const surface = $('#drawing-surface').getBoundingClientRect(), rect = button.getBoundingClientRect();
       const point = [(rect.left+rect.width/2-surface.left)*600/surface.width,(rect.top+rect.height/2-surface.top)*400/surface.height];
       if (!dotStroke) { dotStroke = [];strokes.push(dotStroke); }
@@ -301,16 +341,25 @@ function bindTrace() {
       setStatus(strokes.length ? '未找到匹配条目。请清空后重画，保留符号的完整轮廓与原有朝向。' : '描摹区域为空。请先绘制现场符号。','error');
       return;
     }
+    const firstVisit = fieldLog.record(result.id);
     panel.innerHTML = showClue(result.id);
-    setStatus('已找到对应的拍摄提示。','success');
+    $('#clue-progress').innerHTML = progressMarkup();
+    revealConnection();
+    const message = !firstVisit ? '已查阅过此符号，进度不变。'
+      : fieldLog.complete ? '四条线索已集齐，照片连接图已解锁。' : '已找到对应的拍摄提示。';
+    setStatus(message,'success');
     if (window.innerWidth < 761) $('#clue-panel').scrollIntoView({block:'start'});
   });
   draw();
 }
 
 function route() {
-  const hash = location.hash.slice(1);
-  const cameraSection = hash === 'trace' || hash === 'experiment';
+  let hash = location.hash.slice(1);
+  if ((hash === 'connection' || hash === 'experiment') && !fieldLog.complete) {
+    hash = 'trace';
+    history.replaceState(null,'','#trace');
+  }
+  const cameraSection = ['trace','connection','experiment'].includes(hash);
   const id = cameraSection ? 'camera' : hash.startsWith('archive/') ? hash.slice(8) : null;
   const item = artifacts.find(item => item.id === id);
   $('#home-view').hidden = Boolean(item);
