@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-3';
-import { artifacts, clues } from './research-data.js?v=c017-3';
-import { initLanguage, localize } from './i18n.js?v=c017-3';
-import { bindExperiment } from './experiment.js?v=c017-3';
-import { createFieldLog } from './field-log.js?v=c017-3';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-4';
+import { artifacts, clues } from './research-data.js?v=c017-4';
+import { initLanguage, localize } from './i18n.js?v=c017-4';
+import { bindExperiment } from './experiment.js?v=c017-4';
+import { createFieldLog } from './field-log.js?v=c017-4';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -29,7 +29,7 @@ function renderCatalogue() {
 }
 
 function progressMarkup() {
-  return `<span class="log-count"><span>已查得线索</span> <b>${fieldLog.count} / ${fieldLog.total}</b>
+  return `<span class="log-count"><span>已核对符号</span> <b>${fieldLog.count} / ${fieldLog.total}</b>
     <span class="log-marks" aria-hidden="true">${Array.from({length:fieldLog.total}, (_,i) => `<i class="${i<fieldLog.count ? 'recorded' : ''}"></i>`).join('')}</span>
   </span>${fieldLog.complete ? '<a href="#connection">查看照片连接图</a>' : ''}`;
 }
@@ -49,7 +49,7 @@ function revealConnection() {
 
 function traceMarkup() {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>每次描摹一个现场符号，查阅对应的一条拍摄线索。集齐四个不同的符号后，照片连接图才会出现。</p></div>
+    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>每次描摹一种现场符号，可查阅一份对应的取景记录。四种符号均核对后，可查阅照片连接图。</p></div>
     <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
@@ -60,7 +60,7 @@ function traceMarkup() {
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">检索符号</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">尚未提交符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>匹配后可查看拍摄地点、取景角度与人物动作。</p><p class="clue-note">重复描摹同一个符号可以重看该条线索，进度只计一次。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>对应条目载有地点特征、取景角度及入镜者的姿势。</p><p class="clue-note">重复检索同一符号可复阅原记录，不另计数。</p></aside>
     </div>
   </section>`;
 }
@@ -132,8 +132,8 @@ function showClue(id) {
     <p class="clue-location">对应地点：${escapeText(clue.location)}</p>
     <p class="clue-pose">${escapeText(clue.lead)}</p>
     ${poseFigure(id)}
-    <h4>有效地点与拍摄角度</h4><p>${escapeText(clue.angle)}</p>
-    <h4>拍摄操作</h4><ol>${clue.steps.map(step => `<li>${escapeText(step)}</li>`).join('')}</ol>
+    <h4>地点与取景角度</h4><p>${escapeText(clue.angle)}</p>
+    <h4>拍摄要点</h4><ol>${clue.steps.map(step => `<li>${escapeText(step)}</li>`).join('')}</ol>
     <p class="clue-note">${escapeText(clue.note)}</p>
     <div class="clue-actions">${fieldLog.complete
       ? '<a class="button primary" href="#connection">查看照片连接图</a>'
@@ -152,7 +152,7 @@ function rescueDiagram() {
       <div><p class="eyebrow">C–017 · CONNECTION STUDY</p><h3 id="rescue-diagram-title">四张新照片的连接示意</h3></div>
       <span>横向构图 / 每张一位新入镜者</span>
     </div>
-    <p class="diagram-condition"><strong>生效条件</strong> 每张照片都须在发现对应符号的地点，按检索提示的角度拍摄。图中人物均为背面示意，红圈标出双手的位置。</p>
+    <p class="diagram-condition"><strong>生效条件</strong> 每张新照须在发现相应符号的原地，按取景记录所示的角度拍摄。图中人物均为背面示意，红圈标出双手的位置。</p>
     <p class="diagram-scroll-hint">窄屏可左右滑动图示，查看完整连接顺序。</p>
     <div class="diagram-scroll" role="region" aria-label="四张新照片横向连接示意，可左右滚动" tabindex="0">
       <svg class="rescue-chain field-drawing" viewBox="0 0 1254 354" role="img" aria-labelledby="rescue-chain-title rescue-chain-desc">
@@ -168,7 +168,7 @@ function rescueDiagram() {
         </g>`).join('')}
       </svg>
     </div>
-    <figcaption><strong>只排列四张新相纸。</strong> 将相邻照片边缘的手指对齐。被封印者的旧照已经拍入第四张，原件留在现场，不可取下或移动。</figcaption>
+    <figcaption><strong>只排列四张新相纸。</strong> 相邻画面边缘的指尖须对齐。第四张须摄入受困者的旧照，原件应留在原位，不可取下或移动。</figcaption>
   </figure>`;
 }
 
@@ -187,7 +187,7 @@ function renderRecord(item) {
     <section class="record-overview" aria-label="藏品资料"><figure class="record-figure">${figure}<figcaption>藏品图像 · ${escapeText(item.number)}</figcaption></figure><dl class="record-facts"><div><dt>档案编号</dt><dd>${escapeText(item.number)}</dd></div><div><dt>材质与形制</dt><dd>${escapeText(item.material)}</dd></div><div><dt>来源记录</dt><dd>${escapeText(item.source)}</dd></div><div><dt>研究状态</dt><dd>${escapeText(item.status)}</dd></div></dl></section>
     <section class="research-block"><h2>${item.id === 'camera' ? '异常能力' : '观察记录'}</h2><ol>${item.observations.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>
     ${item.id === 'camera'
-      ? `<section class="research-block rescue-method"><h2>被困者解救方法</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">残留符号检索</a></nav></section>`
+      ? `<section class="research-block rescue-method"><h2>受困者解救记录</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">残留符号检索</a></nav></section>`
       : `${item.procedure?.length ? `<section class="research-block"><h2>实验方法</h2><ol>${item.procedure.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>` : ''}${item.conclusion ? `<section class="research-block"><h2>阶段性结论</h2><p>${escapeText(item.conclusion)}</p></section>` : ''}`}
     <aside class="research-annotation"><span>${item.id === 'camera' ? '取景说明 · 如何扶住边框' : '保管与复核附注'}</span><p>${escapeText(item.annotation)}</p></aside>
     ${item.id === 'camera' ? traceMarkup() : ''}
@@ -345,8 +345,8 @@ function bindTrace() {
     panel.innerHTML = showClue(result.id);
     $('#clue-progress').innerHTML = progressMarkup();
     revealConnection();
-    const message = !firstVisit ? '已查阅过此符号，进度不变。'
-      : fieldLog.complete ? '四条线索已集齐，照片连接图已解锁。' : '已找到对应的拍摄提示。';
+    const message = !firstVisit ? '该符号已核对，以下为原记录。'
+      : fieldLog.complete ? '四种符号均已核对，可查阅照片连接图。' : '已查得对应的取景记录。';
     setStatus(message,'success');
     if (window.innerWidth < 761) $('#clue-panel').scrollIntoView({block:'start'});
   });

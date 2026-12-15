@@ -1,4 +1,4 @@
-import { localize } from './i18n.js?v=c017-3';
+import { localize } from './i18n.js?v=c017-4';
 
 // Each pair occupies one 1024 × 512 strip of the two contact sheets.
 const plates = ['assets/plates.png', 'assets/plates-after.png'];
@@ -58,35 +58,36 @@ export function advanceStudy(current, action, hit) {
 const button = (action, label, primary = true) =>
   `<button type="button" class="button${primary ? ' primary' : ''}" data-study="${action}">${label}</button>`;
 
-function layout(title, description, actions, extra = '') {
-  return `<div class="study-note"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#star"/></svg>
-    <h2 id="experiment-title" tabindex="-1">${title}</h2><p>${description}</p>
-    ${extra}<div class="study-actions">${actions}</div></div>`;
-}
-
-function observationRecord() {
+function studyRecord(title, entries, actions) {
   return `<div class="study-record">
-    <h2 id="experiment-title" tabindex="-1">模因效应观察记录</h2>
-    <dl>
-      <div><dt>观察结果</dt><dd>数名阅览者在比对影像后报告，自己已掌握留影相机的部分操作方法，却无法回忆何时学会了这些操作。</dd></div>
-      <div><dt>触发条件</dt><dd>单独阅览照片时，未观察到上述现象。只有当阅览者亲自比对同一场景在实验前后的两张照片，逐一辨认并标记全部差异后，效应才会出现。</dd></div>
-      <div><dt>初步推断</dt><dd>有关相机操作的知识可能随影像一同保存，并在辨认差异时进入阅览者的潜意识。本档案将此现象暂称为「模因效应」。</dd></div>
-    </dl>
-    <div class="study-actions">${button('start','四张新照已拍好，开始比对')}</div>
+    <h2 id="experiment-title" tabindex="-1">${title}</h2>
+    <dl>${entries.map(([label, note]) => `<div><dt>${label}</dt><dd>${note}</dd></div>`).join('')}</dl>
+    <div class="study-actions">${actions}</div>
   </div>`;
 }
 
+function observationRecord() {
+  return studyRecord('模因效应观察记录', [
+    ['观察结果', '数名阅览者在比对影像后报告，自己已掌握留影相机的部分操作方法，却无法回忆何时学会了这些操作。'],
+    ['触发条件', '单独阅览照片时，未观察到上述现象。只有当阅览者亲自比对同一场景在实验前后的两张照片，逐一辨认并标记全部差异后，效应才会出现。'],
+    ['初步推断', '有关相机操作的知识可能随影像一同保存，并在辨认差异时进入阅览者的潜意识。本档案将此现象暂称为「模因效应」。'],
+    ['复核时机', '按原记录，四张新照拍摄完毕后，可在相纸显影期间依次比对以下三组馆藏影像。']
+  ], button('start','开始影像比对'));
+}
+
 function studyConclusion(exchange) {
-  const instruction = exchange
-    ? '将替身照单独留在相机旁。按连接图排列四张救援照，对齐接缝处的手。'
-    : '雕像中残留的魔力足以打开封印。按连接图从左到右排列四张救援照，让相邻画面里的手牵在一起。';
-  const outcome = exchange
-    ? '连接生效后，A 将从旧照中脱身。替身照中的同伴会代替他留在照片里。'
-    : '连接生效后，封印将解除。A 会从旧照中走出来，所有同伴都能一同离开。';
-  return layout(exchange ? '交换' : '解除封印', instruction,
-    button('reset','重新开始比对',false),
-    `<a class="study-reference" href="#connection">查看照片连接图</a>
-     <dl class="study-outcome"><dt>预期结果</dt><dd>${outcome}</dd></dl>`);
+  const record = exchange ? [
+    ['排列方法', '按连接图从左至右排列四张新照，逐一对齐接缝处的手指。替身照须单独留在相机旁，不参与排列。'],
+    ['预期结果', '若封印转移至替身照，旧照中的受困者或可脱身。替身照中的人将代受封印。']
+  ] : [
+    ['影像所见', '档案桌中央的肖像发生了更替，两侧肖像未见变化。左上方信封上的封蜡也已消失。'],
+    ['工作假说', '封蜡的消失提示了另一种可能。若雕像中残留的魔力足够充沛，或可借相连的影像解除封印，无须另取替身。'],
+    ['排列方法', '按连接图排列四张新照，使相邻画面中的手指相接。整组影像的一端须接触雕像，另一端须接触原位旧照。'],
+    ['预期结果', '若上述假说成立，旧照中的受困者可脱离封印，其他入镜者也无须代其受困。']
+  ];
+  return studyRecord(exchange ? '封印转移' : '档案桌 · 解除封印', record,
+    '<a class="study-reference" href="#connection">查看照片连接图</a>' +
+    button('reset','重新开始比对',false));
 }
 
 function comparison() {
@@ -95,7 +96,7 @@ function comparison() {
   return `<div class="study-heading">
     <h2 id="experiment-title" tabindex="-1">${studies[round].title}</h2>
     <div class="study-count" role="status"><span>已找到</span> <strong>${found.length}</strong> / ${5+round}</div></div>
-    <p class="study-guide">对照两张档案照片，点出变化的物件。点任意一张都可以。</p>
+    <p class="study-guide">逐一标记两张档案照片中的差异。可在任一张照片上点选。</p>
     <div class="study-pair">${plates.map((src,side) => `
       <figure><figcaption>${captions[side]}</figcaption>
       <button type="button" class="study-photo" aria-label="${captions[side]}" aria-describedby="study-keys">
@@ -133,20 +134,23 @@ export function bindExperiment(root) {
         content = comparison();
         break;
       case 'choice':
-        content = layout('你知道怎么把他换回来了',
-          '你记得画框里原本是个男人。现在那里站着一个女人。你忽然明白，只要再拍下一位自愿留下的同伴，A 就能回来。那位同伴会替他困在照片里。',
-          button('volunteer','让一人代替 A',false) + button('continue','继续比对，不牺牲同伴'),
-          '<p>还有两组照片。看完它们，或许能找到让所有人回来的方法。</p>');
+        content = studyRecord('书房 · 肖像更替', [
+          ['影像所见', '壁炉左侧的画框位置未变。框内原为一名男子的肖像，实验后换成了一名女子的肖像。'],
+          ['工作假说', '封印或可由一人转移至另一人。若另拍一张单人肖像作为替身照，原受困者或可脱身，但新入镜者将代其受困。'],
+          ['复核附注', '仅凭这一组照片，尚不能断定解封必须有人替代。另有两组影像可供比对。']
+        ], button('volunteer','查阅替身照记录',false) + button('continue','继续比对'));
         break;
       case 'portrait':
-        content = layout('替身照',
-          '请一位自愿的同伴单独入镜，用拍立得为对方拍一张肖像。把这张相纸单独留在相机旁，作为交换的凭证。',
-          button('back','返回选择',false) + button('photographed','已拍好替身照'));
+        content = studyRecord('替身照 · 拍摄记录', [
+          ['适用条件', '此法可能使替身照中的人受困。仅可由知悉风险并自愿接受替换的人单独入镜。'],
+          ['拍摄方法', '用即时成像相机另拍一张单人肖像，显影后将相纸单独留在相机旁。']
+        ], button('back','返回书房记录',false) + button('photographed','查阅排列方法'));
         break;
       case 'connection':
-        content = layout('你看见了照片之间的联系',
-          '晾绳上少了一张照片。你却能感觉到它和两旁的照片仍然相连。你想起同伴伸向画面边缘的手。还差最后一组。',
-          button('continue','查看最后一组'));
+        content = studyRecord('摄影室 · 影像间隔', [
+          ['影像所见', '实验后，晾绳上从左数第二张照片消失了。相邻两张照片仍在原处，中间留有一张相纸的空位。'],
+          ['复核附注', '相纸的相对位置可能影响影像之间的联系。复核四张新照时，须逐一检查相邻画面边缘的指尖是否对齐。']
+        ], button('continue','比对档案桌影像'));
         break;
       case 'exchange':
       case 'release':
@@ -166,7 +170,7 @@ export function bindExperiment(root) {
     const hit = matchSpot(state.round,x,y,Math.min(21,7*1024/photo.clientWidth));
     const next = advanceStudy(state,'mark',hit);
     if (next === state) {
-      miss.textContent = hit === -1 ? '这里没有变化。再看看别处。' : '这处变化已经标记过了。';
+      miss.textContent = hit === -1 ? '此处未见差异。' : '此处差异已标记。';
       localize(miss);
       return;
     }

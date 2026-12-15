@@ -23,18 +23,18 @@ export const artifactsEn = [
     summary: 'Can seal a photographed area inside a photograph, trapping either the photographer or the subject.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',
-    source: 'Left by a former owner; associated old images and location records have been archived.',
+    source: 'Left by the previous owner. The Cabinet has catalogued the accompanying photographs and location notes by symbol.',
     observations: [
-      'This camera can trap an entire scene inside a photograph. Both the subject and the photographer can become trapped there. Neither can escape unaided.',
-      'After the shutter clicks, a dark symbol sometimes appears on a nearby wall, the base of a statue, or the edge of a path.',
-      'Each symbol marks a place to take a photograph. Trace it below, keeping the same gaps and orientation, to see how to frame the shot.'
+      'According to the previous owner’s notes, the camera can seal the scene visible through its viewfinder inside a photograph. Both the subject and the photographer may become trapped in the image, unable to leave unaided.',
+      'After an exposure, a dark symbol sometimes appears on a nearby wall, the base of a statue or the edge of a path.',
+      'A comparison of the prints with the location notes shows that each symbol on a white border matches a mark at the site. The index below uses the orientation and gaps in each mark to retrieve the corresponding framing diagram.'
     ],
     rescue: [
-      'Take one landscape photograph at each of the four spots where you found a symbol. Each shot only works at that exact spot, with the subject in the specified position and the camera at the specified angle.',
-      'Ask a friend to take the photos. Only one new person should pose in each shot. Left and right hands are the subject’s own. Left and right edges are as seen through the viewfinder.',
-      'Mark the white border of each print with its symbol as soon as it develops. Leave the old photograph in place. Do not take it down or move it.'
+      'The notes specify four new landscape photographs, one for each symbol. Each photograph is effective only at the spot where the corresponding mark was found, with the subject positioned and the camera angled as shown in the diagram.',
+      'Each photograph requires one new subject and a separate photographer. The diagrams refer to the subject’s own left and right hands. The edges are those seen through the viewfinder.',
+      'The symbol at each site must be copied onto the white border as soon as the print emerges. The old photograph must remain in place throughout. It must never be taken down or moved.'
     ],
-    annotation: 'The edges you see through the viewfinder become the edges of the finished photo. To look as if you are holding the frame, reach out to the side indicated. The photographer adjusts the framing until your fingertips just touch the edge and your whole hand is visible. No physical frame is needed.'
+    annotation: 'In the notes, the “frame” refers to the boundary visible in the viewfinder, which becomes the edge of the finished image. The subject extends a hand to the side shown. The photographer adjusts the framing until the fingertips just touch the edge and the entire hand remains visible. No physical frame is required.'
   },
   {
     id: 'david', number: 'S–004', name: 'Magical Statue', image: 'assets/david-statue-photo.jpg',
@@ -130,49 +130,49 @@ export const artifactsEn = [
 
 export const cluesEn = {
   gate: {
-    number: '一', name: 'Beside the Magical Statue', location: 'Where you found the gate symbol beside the magical statue',
-    lead: 'Rest your left hand on the magical statue. Touch the right edge of the image with your right fingertips.',
-    angle: 'Shoot in landscape orientation with the statue on the left and the subject on the right. Aim at the point where the left hand meets the statue.',
+    number: '一', name: 'Beside the Magical Statue', location: 'The gate-shaped mark beside the magical statue',
+    lead: 'The subject’s left hand rests on the magical statue. The right fingertips touch the right edge of the image.',
+    angle: 'The original print is horizontal, with the statue on the left and the subject on the right. The lens faces the point where the left hand touches the statue.',
     steps: [
-      'Keep your left hand on the statue and extend your right arm to the right side of the shot.',
-      'Ask the photographer to check the viewfinder. Your right fingertips should just touch the right edge with your whole hand still visible.',
-      'Take the photo and draw the gate symbol on the white border of the print.'
+      'The subject rests the left hand on the statue and extends the right arm towards the right edge of the image.',
+      'The photographer checks that the right fingertips just touch the right edge of the viewfinder and that the whole hand remains visible.',
+      'After the exposure, the gate symbol is copied onto the white border of the print.'
     ],
     arrangement: 'Place this print at the far left. Line up the hand on its right edge with the hand on the left edge of the second print.',
-    note: 'The point where your left hand touches the statue should be clearly visible.'
+    note: 'The point of contact between the left hand and the statue must be clearly visible.'
   },
   cross: {
-    number: '二', name: 'In Front of the Fountain', location: 'Where you found the X symbol in front of the fountain',
-    lead: 'Touch the left edge of the image with your left fingertips and the right edge with your right fingertips.',
-    angle: 'Hold the camera horizontally, level and square to the fountain. Centre the subject in front of it.',
+    number: '二', name: 'In Front of the Fountain', location: 'The X-shaped mark in front of the fountain',
+    lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
+    angle: 'Landscape format, with the lens level and facing the fountain directly. The original print shows the subject centred in front of the fountain.',
     steps: [
-      'Stretch your arms out to either side, keeping both hands at the same height.',
-      'Have the photographer adjust the framing until your fingertips just touch both edges of the image in the viewfinder.',
-      'Take the photo and draw an X on the white border of the print.'
+      'The subject extends both arms to the sides, keeping the hands at the same height.',
+      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.',
+      'After the exposure, the X symbol is copied onto the white border of the print.'
     ],
     arrangement: 'Place this print second. Line up the left hand with the right hand in the first print and the right hand with the left hand in the third.',
-    note: 'Leave no gap between the fingertips and either edge. Keep every finger fully in view.'
+    note: 'There should be no gap between the fingertips and either edge. All fingers must remain fully visible.'
   },
   bridge: {
-    number: '三', name: 'In Front of the Bronze Gate', location: 'Where you found the Z symbol in front of the bronze gate',
-    lead: 'Touch the left edge of the image with your left fingertips and the right edge with your right fingertips.',
-    angle: 'Hold the camera horizontally, level and square to the bronze gate. Centre the subject in front of it.',
+    number: '三', name: 'In Front of the Bronze Gate', location: 'The Z-shaped mark in front of the bronze gate',
+    lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
+    angle: 'Landscape format, with the lens level and facing the bronze gate directly. The original print shows the subject centred in front of the gate.',
     steps: [
-      'Stretch your arms out to either side, keeping both hands at the same height.',
-      'Have the photographer adjust the framing until your fingertips just touch both edges of the image in the viewfinder.',
-      'Take the photo and draw a Z on the white border of the print.'
+      'The subject extends both arms to the sides, keeping the hands at the same height.',
+      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.',
+      'After the exposure, the Z symbol is copied onto the white border of the print.'
     ],
     arrangement: 'Place this print third. Line up the left hand with the right hand in the second print and the right hand with the left hand in the fourth.',
-    note: 'Leave no gap between the fingertips and either edge. Keep every finger fully in view.'
+    note: 'There should be no gap between the fingertips and either edge. All fingers must remain fully visible.'
   },
   return: {
-    number: '四', name: 'In Front of the Group of Statues', location: 'Where you found the triangle symbol in front of the group of statues',
-    lead: 'Touch the left edge of the image with your left fingertips. Use your right hand to hold the trapped person’s old photograph in place.',
-    angle: 'Shoot in landscape orientation facing the old photograph straight on. Keep the group of statues in the background, the subject on the left and the old photograph on the right.',
+    number: '四', name: 'In Front of the Group of Statues', location: 'The triangular mark in front of the group of statues',
+    lead: 'The left fingertips touch the left edge of the image. The right hand holds the trapped person’s old photograph in place.',
+    angle: 'Landscape format, with the lens facing the old photograph directly. The diagram places the group of statues in the background, the subject on the left and the old photograph on the right.',
     steps: [
-      'Stand in front of the group of statues. Hold the old photograph by the edge with your right hand, keeping the person in it visible.',
-      'Extend your left arm to the left. Ask the photographer to check that your left fingertips just touch the left edge of the viewfinder.',
-      'Take a clear shot of both the subject and the old photograph. Draw a triangle on the white border of the new print.'
+      'The subject stands in front of the statues and holds the old photograph in place by its edge with the right hand, leaving the portrait visible.',
+      'The subject extends the left arm to the left. The photographer checks that the left fingertips just touch the left edge of the viewfinder.',
+      'The subject and the old photograph must both be clearly visible. After the exposure, the triangle is copied onto the white border of the new print.'
     ],
     arrangement: 'Place this print at the far right. Line up the left hand with the right hand in the third print. The old photograph already appears in the fourth shot, so use only the four new prints.',
     note: 'The old photograph must stay exactly where it is. Never take it down or move it.'
