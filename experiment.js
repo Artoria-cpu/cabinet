@@ -1,4 +1,4 @@
-import { localize } from './i18n.js?v=c017-2';
+import { localize } from './i18n.js?v=c017-3';
 
 // Each pair occupies one 1024 × 512 strip of the two contact sheets.
 const plates = ['assets/plates.png', 'assets/plates-after.png'];
@@ -31,8 +31,10 @@ const storageKey = 'cabinet-c017-study-v2';
 let state = initial();
 try {
   const saved = JSON.parse(sessionStorage.getItem(storageKey));
+  if (saved?.stage === 'freed') saved.stage = 'release';
+  if (saved?.stage === 'replaced') saved.stage = 'exchange';
   if (saved && studies[saved.round] && Array.isArray(saved.found) &&
-      ['intro','compare','choice','portrait','connection','exchange','release','freed','replaced'].includes(saved.stage)) state = saved;
+      ['intro','compare','choice','portrait','connection','exchange','release'].includes(saved.stage)) state = saved;
 } catch { /* Progress still works in memory when storage is unavailable. */ }
 
 export function advanceStudy(current, action, hit) {
@@ -48,9 +50,7 @@ export function advanceStudy(current, action, hit) {
   const next = {
     choice: {volunteer:'portrait'},
     portrait: {back:'choice', photographed:'exchange'},
-    exchange: {joined:'replaced'},
-    release: {joined:'freed'},
-    freed: {reset:'intro'}, replaced: {reset:'intro'}
+    exchange: {reset:'intro'}, release: {reset:'intro'}
   }[stage]?.[action];
   return next === 'intro' ? initial() : next ? {...current,stage:next} : current;
 }
@@ -62,6 +62,31 @@ function layout(title, description, actions, extra = '') {
   return `<div class="study-note"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#star"/></svg>
     <h2 id="experiment-title" tabindex="-1">${title}</h2><p>${description}</p>
     ${extra}<div class="study-actions">${actions}</div></div>`;
+}
+
+function observationRecord() {
+  return `<div class="study-record">
+    <h2 id="experiment-title" tabindex="-1">模因效应观察记录</h2>
+    <dl>
+      <div><dt>观察结果</dt><dd>数名阅览者在比对影像后报告，自己已掌握留影相机的部分操作方法，却无法回忆何时学会了这些操作。</dd></div>
+      <div><dt>触发条件</dt><dd>单独阅览照片时，未观察到上述现象。只有当阅览者亲自比对同一场景在实验前后的两张照片，逐一辨认并标记全部差异后，效应才会出现。</dd></div>
+      <div><dt>初步推断</dt><dd>有关相机操作的知识可能随影像一同保存，并在辨认差异时进入阅览者的潜意识。本档案将此现象暂称为「模因效应」。</dd></div>
+    </dl>
+    <div class="study-actions">${button('start','四张新照已拍好，开始比对')}</div>
+  </div>`;
+}
+
+function studyConclusion(exchange) {
+  const instruction = exchange
+    ? '将替身照单独留在相机旁。按连接图排列四张救援照，对齐接缝处的手。'
+    : '雕像中残留的魔力足以打开封印。按连接图从左到右排列四张救援照，让相邻画面里的手牵在一起。';
+  const outcome = exchange
+    ? '连接生效后，A 将从旧照中脱身。替身照中的同伴会代替他留在照片里。'
+    : '连接生效后，封印将解除。A 会从旧照中走出来，所有同伴都能一同离开。';
+  return layout(exchange ? '交换' : '解除封印', instruction,
+    button('reset','重新开始比对',false),
+    `<a class="study-reference" href="#connection">查看照片连接图</a>
+     <dl class="study-outcome"><dt>预期结果</dt><dd>${outcome}</dd></dl>`);
 }
 
 function comparison() {
@@ -102,9 +127,7 @@ export function bindExperiment(root) {
     let content;
     switch(stage) {
       case 'intro':
-        content = layout('模因效应',
-          '有几位读者看完这些照片后，都说自己会用这台相机了。他们说不出是怎么学会的。只有亲眼找出两张照片之间的变化，藏在影像里的知识才会进入你的潜意识。',
-          button('start','四张新照已拍好，开始比对'));
+        content = observationRecord();
         break;
       case 'compare':
         content = comparison();
@@ -127,19 +150,7 @@ export function bindExperiment(root) {
         break;
       case 'exchange':
       case 'release':
-        content = layout(stage === 'exchange' ? '交换' : '解除封印',
-          stage === 'exchange'
-            ? '替身照留在相机旁。只排列四张救援照，按连接图的顺序对齐相邻的手。接通后，A 会回来，替身照里的人会留下。'
-            : '你终于明白，雕像里残留的魔力足以打开封印。把四张新相纸从左到右排好，让相邻画面里的手牵在一起。谁也不必留下。',
-          button('joined','四张照片已连接'),
-          '<a class="study-reference" href="#connection">查看照片连接图</a>');
-        break;
-      case 'replaced':
-      case 'freed':
-        content = layout(stage === 'freed' ? '所有人都回来了' : 'A 回来了',
-          stage === 'freed' ? 'A 从照片里走了出来。你低头看着手里的相纸，又数了一遍身边的人。一个也没少。'
-            : '原来的照片空了。A 站在你们身边。相机旁的那张肖像里，有人正朝你们挥手。',
-          button('reset','重新开始比对',false));
+        content = studyConclusion(stage === 'exchange');
         break;
     }
     root.innerHTML = `<div class="study-index"><span>C–017</span><span>影像比对实验</span><span>${stage === 'intro' ? '✧' : '0'+(round+1)+' / 03'}</span></div>${content}`;

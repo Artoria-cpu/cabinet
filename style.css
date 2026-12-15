@@ -72,6 +72,25 @@ html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,.hero-latin,.collector-
 .study-index:after{content:"";flex:1;order:2;height:1px;background:var(--rule)}
 .study-index span:last-child{order:3}
 .study-note{text-align:center;padding:22px 0 6px}
+.study-record{padding:24px 0 8px;margin:auto;max-width:900px}
+.study-record h2{margin:0 0 22px;letter-spacing:.04em}
+.study-record dl,.study-outcome{margin:0;border-top:3px double #a98c5d;border-bottom:1px solid var(--rule)}
+.study-record dl>div{display:grid;grid-template-columns:7em 1fr;gap:24px;align-items:baseline;padding:17px 0}
+.study-record dl>div+div{border-top:1px solid #a68a5a66}
+.study-record dt,.study-outcome dt{color:#713340;font-weight:600;letter-spacing:.1em}
+.study-record dd,.study-outcome dd{margin:0;font-size:1.05rem;line-height:1.9;color:#593f2c;text-wrap:pretty}
+.study-outcome{max-width:38rem;margin:22px auto 0;padding:16px 0}
+.study-outcome dt{margin-bottom:6px}
+html[lang="en"] .study-record dl>div{grid-template-columns:10em minmax(0,1fr)}
+html[lang="en"] :is(.study-record,.study-outcome) dt{letter-spacing:.015em;font-size:1.1rem}
+html[lang="en"] :is(.study-record,.study-outcome) dd{font-size:1.15rem;line-height:1.55}
+@media(max-width:760px){
+  .study-record{padding-top:18px}
+  .study-record h2{margin-bottom:15px}
+  .study-record dl>div{display:block;padding:13px 0}
+  .study-record dt{margin-bottom:6px}
+  .study-record dd,.study-outcome dd{font-size:1rem;line-height:1.8}
+}
 .study-note>svg{width:27px;height:27px;color:#956f3d}
 .experiment h2{margin:4px 0 14px;line-height:1.24;font-size:clamp(1.65rem,3.2vw,2.5rem);color:#582333}
 .study-note>p{max-width:37em;margin:0 auto 14px;line-height:1.8;text-wrap:pretty;font-size:1.06rem}
