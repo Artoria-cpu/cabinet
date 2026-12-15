@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js';
-import { artifacts, clues } from './research-data.js';
-import { initLanguage, localize } from './i18n.js';
-import { bindExperiment } from './experiment.js';
-import { createFieldLog } from './field-log.js';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-2';
+import { artifacts, clues } from './research-data.js?v=c017-2';
+import { initLanguage, localize } from './i18n.js?v=c017-2';
+import { bindExperiment } from './experiment.js?v=c017-2';
+import { createFieldLog } from './field-log.js?v=c017-2';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 

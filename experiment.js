@@ -1,4 +1,4 @@
-import { localize } from './i18n.js';
+import { localize } from './i18n.js?v=c017-2';
 
 // Each pair occupies one 1024 × 512 strip of the two contact sheets.
 const plates = ['assets/plates.png', 'assets/plates-after.png'];
