@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-8';
-import { artifacts, clues } from './research-data.js?v=c017-8';
-import { initLanguage, localize } from './i18n.js?v=c017-8';
-import { bindExperiment } from './experiment.js?v=c017-8';
-import { createFieldLog } from './field-log.js?v=c017-8';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-9';
+import { artifacts, clues } from './research-data.js?v=c017-9';
+import { initLanguage, localize } from './i18n.js?v=c017-9';
+import { bindExperiment } from './experiment.js?v=c017-9';
+import { createFieldLog } from './field-log.js?v=c017-9';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -49,18 +49,18 @@ function revealConnection() {
 
 function traceMarkup() {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">SEAL RECONSTRUCTION</p><h2 id="trace-title">封印逆向推算</h2><p>按原来的方向画出一个符号，点击「开始推算」。每个符号只能推算出一张照片的拍法。解析四种符号后，即可查看照片连接图和影像比对实验。</p></div>
+    <div class="trace-heading"><p class="eyebrow">SEAL RECONSTRUCTION</p><h2 id="trace-title">封印逆向推算</h2><p>请在框里画出找到的符号，再点「开始推算」获取拍照提示。每次只画一个符号。解析四种符号后，即可查看照片连接图和影像比对实验。</p></div>
     <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
         <div class="drawing-top"><span>符号绘制区</span><button type="button" id="mode-toggle" class="text-button">改用点阵描摹</button></div>
-        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>请画出找到的符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
+        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>在这里画出你找到的符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
         <p class="drawing-help" id="drawing-help">请按原来的方向把符号画完整，笔顺不限。</p>
         <button type="button" class="text-button" id="new-stroke" hidden>另起一笔</button>
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">开始推算</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">等待绘制符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RECONSTRUCTION</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>推算结果</h3><p>推算完成后，这里会显示拍摄地点、镜头角度和人物姿势。</p><p class="clue-note">重画同一个符号可以复看结果，不会重复计数。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RECONSTRUCTION</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>拍照提示</h3><p>识别出符号后，这里会显示去哪里拍、从哪个角度拍，以及被拍的人怎么站。</p><p class="clue-note">重画同一个符号可以复看结果，不会重复计数。</p></aside>
     </div>
   </section>`;
 }
@@ -187,7 +187,7 @@ function renderRecord(item) {
     <section class="record-overview" aria-label="藏品资料"><figure class="record-figure">${figure}<figcaption>藏品图像 · ${escapeText(item.number)}</figcaption></figure><dl class="record-facts"><div><dt>档案编号</dt><dd>${escapeText(item.number)}</dd></div><div><dt>材质与形制</dt><dd>${escapeText(item.material)}</dd></div><div><dt>来源记录</dt><dd>${escapeText(item.source)}</dd></div><div><dt>研究状态</dt><dd>${escapeText(item.status)}</dd></div></dl></section>
     <section class="research-block"><h2>${item.id === 'camera' ? '异常能力与残留符号' : '观察记录'}</h2><ol>${item.observations.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>
     ${item.id === 'camera'
-      ? `<section class="research-block rescue-method"><h2>受困者解救记录</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">封印逆向推算</a></nav></section>`
+      ? `<section class="research-block rescue-method"><h2>受困者解救记录</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">画出符号，获取拍照提示</a></nav></section>`
       : `${item.procedure?.length ? `<section class="research-block"><h2>实验方法</h2><ol>${item.procedure.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>` : ''}${item.conclusion ? `<section class="research-block"><h2>阶段性结论</h2><p>${escapeText(item.conclusion)}</p></section>` : ''}`}
     ${item.annotation ? `<aside class="research-annotation"><span>保管与复核附注</span><p>${escapeText(item.annotation)}</p></aside>` : ''}
     ${item.id === 'camera' ? traceMarkup() : ''}
@@ -338,7 +338,7 @@ function bindTrace() {
     const result = recognize(strokes);
     if (!result) {
       panel.innerHTML = emptyPanel;
-      setStatus(strokes.length ? '无法辨认这个符号。请清空后按原来的方向重新画一遍。' : '请先在框内画出找到的符号。','error');
+      setStatus(strokes.length ? '无法辨认这个符号。请清空后按原来的方向重新画一遍。' : '请先在框内画出找到的符号，再点「开始推算」获取拍照提示。','error');
       return;
     }
     const firstVisit = fieldLog.record(result.id);
@@ -346,7 +346,7 @@ function bindTrace() {
     $('#clue-progress').innerHTML = progressMarkup();
     revealConnection();
     const message = !firstVisit ? '该符号已解析，再次显示原推算结果。'
-      : fieldLog.complete ? '四种符号均已解析，可查看照片连接图和影像比对实验。' : '推算完成，请查看拍摄示意。';
+      : fieldLog.complete ? '四种符号均已解析，可查看照片连接图和影像比对实验。' : '已识别符号，请查看拍照提示。';
     setStatus(message,'success');
     if (window.innerWidth < 761) $('#clue-panel').scrollIntoView({block:'start'});
   });

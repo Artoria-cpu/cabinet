@@ -31,6 +31,7 @@ export const artifactsEn = [
     ],
     rescue: [
       'To free someone trapped in a photograph, use this camera to take four new photos, one at each location. The original photograph does not count toward the four.',
+      'To get the photo instructions, draw the symbol you found in the box below and select “Reconstruct”. Each symbol gives you instructions for one photo.',
       'The symbol may appear far from the place you need to photograph. Each photo will only work if you use the location and camera angle given in the reconstruction.',
       'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'
     ]

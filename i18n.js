@@ -1,6 +1,6 @@
-import { artifacts, clues } from './research-data.js?v=c017-8';
-import { artifactsEn, cluesEn } from './research-en.js?v=c017-8';
-import { uiEnglish } from './ui-en.js?v=c017-8';
+import { artifacts, clues } from './research-data.js?v=c017-9';
+import { artifactsEn, cluesEn } from './research-en.js?v=c017-9';
+import { uiEnglish } from './ui-en.js?v=c017-9';
 
 const englishLookup = new Map(Object.entries(uiEnglish));
 const structuralFields = new Set(['id', 'number', 'position', 'image']);
