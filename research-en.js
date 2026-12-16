@@ -20,17 +20,24 @@ export const artifactsEn = [
   },
   {
     id: 'camera', number: 'C–017', name: 'The Image-Retaining Camera', position: '50% 0%',
-    summary: 'The camera can seal an entire scene inside a photograph. It can trap both the photographer and the person in the picture.',
+    summary: 'This camera can trap people in photographs and take pictures of the past.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',
     source: 'The previous owner gave the Cabinet the camera, a set of test photographs and an experiment log.',
     observations: [
-      'According to the previous owner, this camera can seal everything in view inside a photograph. Both the photographer and the person being photographed can become trapped in the picture, unable to get out on their own.',
-      'When the camera seals an area, its magic leaves dark symbols on walls, stone steps or paths. The same symbol has been recorded in two places far apart.',
-      'After each test, the previous owner sketched the symbols that appeared. By comparing those sketches with the test photos, the Cabinet found that the direction, bends and crossings of the lines varied with the camera’s position and angle. These patterns let us work out how to take the photos needed to break the seal.'
+      'Either the photographer or the person in front of the camera can become trapped in the photograph.',
+      'It can also photograph past events. The scenes usually relate to the person trapped in the photograph.',
+      'When the camera photographs the past, it sometimes leaves magical symbols near the spot where the photograph appears.',
+      'The camera must be charged with magic candy. Without it, the camera can only take ordinary photographs.'
+    ],
+    keeperNote: [
+      'I made the little tool below to help free anyone trapped by this camera. Start by looking for magical symbols near the spot where the photograph appeared.',
+      'Draw the symbol in the box just as you found it, then select “Reconstruct”. The tool will show you where to go, which way to point the camera and where to place your hands.',
+      'Each symbol reveals how to take just one photo. To free the person in the picture, find all four symbols and take four new photographs.'
     ],
     rescue: [
       'To free someone trapped in a photograph, use this camera to take four new photos, one at each location. The original photograph does not count toward the four.',
+      'We compared the test photographs with the symbols drawn in the experiment log. From the lines, bends and crossings in a symbol, we can work out where to take the photo, which way to point the camera and how the person should pose.',
       'To get the photo instructions, draw the symbol you found in the box below and select “Reconstruct”. Each symbol gives you instructions for one photo.',
       'The symbol may appear far from the place you need to photograph. Each photo will only work if you use the location and camera angle given in the reconstruction.',
       'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'

@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-9';
-import { artifacts, clues } from './research-data.js?v=c017-9';
-import { initLanguage, localize } from './i18n.js?v=c017-9';
-import { bindExperiment } from './experiment.js?v=c017-9';
-import { createFieldLog } from './field-log.js?v=c017-9';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-10';
+import { artifacts, clues } from './research-data.js?v=c017-10';
+import { initLanguage, localize } from './i18n.js?v=c017-10';
+import { bindExperiment } from './experiment.js?v=c017-10';
+import { createFieldLog } from './field-log.js?v=c017-10';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -47,9 +47,18 @@ function revealConnection() {
   localize($('#record-view'));
 }
 
-function traceMarkup() {
+function traceMarkup(note) {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">SEAL RECONSTRUCTION</p><h2 id="trace-title">封印逆向推算</h2><p>请在框里画出找到的符号，再点「开始推算」获取拍照提示。每次只画一个符号。解析四种符号后，即可查看照片连接图和影像比对实验。</p></div>
+    <div class="trace-heading"><p class="eyebrow">SEAL RECONSTRUCTION</p><h2 id="trace-title">封印逆向推算</h2></div>
+    <aside class="keeper-note" aria-label="收藏家的手写批注">
+      <svg class="keeper-clip" viewBox="0 0 28 68" fill="none" aria-hidden="true">
+        <path id="note-clip" d="M5 15V12a10 10 0 0 1 20 0v42a8 8 0 0 1-16 0V22a4.6 4.6 0 1 1 9.2 0v27" stroke="#715030" stroke-width="3" stroke-linecap="round"/>
+        <use href="#note-clip" stroke-linecap="round" style="stroke:#e3c17d;stroke-width:1px" transform="translate(-.45 -.35)"/>
+      </svg>
+      ${note.map(paragraph => `<p>${escapeText(paragraph)}</p>`).join('')}
+      <span class="keeper-sign" lang="en" data-no-translate>Vesper<svg viewBox="0 0 166 25" aria-hidden="true"><path d="M5 18C40 9 108 3 152 6Q164 7 146 9C127 11 95 13 75 19" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+    </aside>
+    <p class="trace-availability">解析四种符号后，即可查看照片连接图和影像比对实验。</p>
     <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
@@ -185,12 +194,12 @@ function renderRecord(item) {
     <nav class="record-breadcrumb" aria-label="档案位置"><a href="#collection">藏品目录</a><span aria-hidden="true">/</span><span>${escapeText(item.number)}</span></nav>
     <header class="record-heading"><p class="eyebrow">CABINET RESEARCH PAPERS · ${escapeText(item.number)}</p><h1>${escapeText(item.name)}</h1><p class="record-subtitle">${escapeText(item.summary)}</p><span class="record-status">${escapeText(item.status)}</span></header>
     <section class="record-overview" aria-label="藏品资料"><figure class="record-figure">${figure}<figcaption>藏品图像 · ${escapeText(item.number)}</figcaption></figure><dl class="record-facts"><div><dt>档案编号</dt><dd>${escapeText(item.number)}</dd></div><div><dt>材质与形制</dt><dd>${escapeText(item.material)}</dd></div><div><dt>来源记录</dt><dd>${escapeText(item.source)}</dd></div><div><dt>研究状态</dt><dd>${escapeText(item.status)}</dd></div></dl></section>
-    <section class="research-block"><h2>${item.id === 'camera' ? '异常能力与残留符号' : '观察记录'}</h2><ol>${item.observations.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>
+    <section class="research-block"><h2>${item.id === 'camera' ? '异常能力' : '观察记录'}</h2><ol>${item.observations.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>
     ${item.id === 'camera'
       ? `<section class="research-block rescue-method"><h2>受困者解救记录</h2><ol>${(item.rescue || []).map(text => `<li>${escapeText(text)}</li>`).join('')}</ol><nav class="camera-index"><a href="#trace">画出符号，获取拍照提示</a></nav></section>`
       : `${item.procedure?.length ? `<section class="research-block"><h2>实验方法</h2><ol>${item.procedure.map(text => `<li>${escapeText(text)}</li>`).join('')}</ol></section>` : ''}${item.conclusion ? `<section class="research-block"><h2>阶段性结论</h2><p>${escapeText(item.conclusion)}</p></section>` : ''}`}
     ${item.annotation ? `<aside class="research-annotation"><span>保管与复核附注</span><p>${escapeText(item.annotation)}</p></aside>` : ''}
-    ${item.id === 'camera' ? traceMarkup() : ''}
+    ${item.id === 'camera' ? traceMarkup(item.keeperNote) : ''}
     <nav class="record-footer" aria-label="继续阅览"><a href="#archive/${previous.id}"><small>上一篇档案</small>${escapeText(previous.name)}</a><a href="#collection" class="return-catalogue">返回藏品目录</a><a href="#archive/${next.id}"><small>下一篇档案</small>${escapeText(next.name)}</a></nav>
   </div>`;
   if (item.id === 'camera') {

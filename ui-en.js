@@ -1,5 +1,6 @@
 export const uiEnglish = {
-  "请在框里画出找到的符号，再点「开始推算」获取拍照提示。每次只画一个符号。解析四种符号后，即可查看照片连接图和影像比对实验。": "Draw the symbol you found in the box, then select “Reconstruct” to get the photo instructions. Draw one symbol at a time. Analyse all four to see the connection diagram and the photographic experiments.",
+  "收藏家的手写批注": "The collector’s handwritten note",
+  "解析四种符号后，即可查看照片连接图和影像比对实验。": "Analyse all four symbols to see the connection diagram and photographic experiments.",
   "已解析符号": "Symbols analysed",
   "查看照片连接图": "View the connection diagram",
   "描摹下一个符号": "Trace the next symbol",
@@ -142,7 +143,7 @@ export const uiEnglish = {
   "材质与形制": "Materials & Form",
   "来源记录": "Provenance",
   "研究状态": "Research Status",
-  "异常能力与残留符号": "Properties and Residual Symbols",
+  "异常能力": "Anomalous Properties",
   "观察记录": "Observations",
   "受困者解救记录": "Notes on Releasing a Trapped Subject",
   "实验方法": "Experimental Method",

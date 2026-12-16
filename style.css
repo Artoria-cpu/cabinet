@@ -161,3 +161,41 @@ html[lang="en"] .experiment .button{font-size:1.12rem}
 #connection{scroll-margin-top:16px;margin-top:40px;border-top:1px solid var(--rule)}
 #connection .study-order{margin-top:4px}
 @media(max-width:760px){.field-progress{font-size:15px}.log-count{gap:11px}.log-marks{gap:9px}.log-marks i{width:9px;height:9px}.clue-actions .button{width:100%}}
+
+/* Vesper's note in the camera file */
+@font-face{font-family:"Cabinet Hand SC";src:url('assets/fonts/long-cang-note.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:"Cabinet Hand";src:url('assets/fonts/caveat-note.ttf') format('truetype');font-weight:400 700;font-display:swap}
+.keeper-note{
+  --ruling:1.56em;
+  --gutter:2.2em;
+  position:relative;
+  margin:24px 3px 30px;
+  padding:1.04em 1.55em .65em var(--gutter);
+  color:#273d4b;
+  border:1px solid #96754056;
+  background:
+    linear-gradient(90deg,transparent calc(var(--gutter) - .68em),#92463942 calc(var(--gutter) - .68em) calc(var(--gutter) - .68em + 1px),transparent 0),
+    repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px),#5a748628 calc(var(--ruling) - 1px) var(--ruling)) 0 .88em,
+    radial-gradient(ellipse at 48% 36%,#fbf1d6 12%,#f1e3c1 79%,#e3cda4);
+  box-shadow:0 1px 1px #4b30192b,1px 5px 11px #56351119;
+  transform:rotate(-.42deg);
+  font:400 clamp(1.46rem,2.2vw,1.72rem)/1.56 "Cabinet Hand SC","Kaiti SC",KaiTi,cursive;
+  text-shadow:none;
+}
+.keeper-note p{margin:0;color:inherit;font:inherit;letter-spacing:0;line-break:strict;text-wrap:pretty}
+.keeper-note p+p{text-indent:1em}
+.keeper-note .keeper-sign{
+  position:relative;display:block;width:fit-content;margin:.15em .55em .12em auto;
+  transform:rotate(-3deg);font:500 1.39em/1.05 "Cabinet Hand",cursive;color:#253e50
+}
+.keeper-sign svg{position:absolute;inset:auto -15% -.21em auto;width:140%;height:.52em;overflow:visible}
+.keeper-clip{position:absolute;top:-.53em;right:2.4%;width:1em;height:2.42em;transform:rotate(9deg);filter:drop-shadow(1px 1px .6px #47311f47)}
+html[lang="en"] .keeper-note{font-family:"Cabinet Hand","Segoe Print",cursive;font-weight:500;text-shadow:none}
+@media(max-width:760px){
+  .keeper-note{--gutter:1.25em;font-size:1.355rem;padding-right:.7em;margin:20px 0 26px;transform:rotate(-.22deg)}
+  .keeper-note .keeper-clip{right:.16em;width:.86em;height:1.86em}
+  .keeper-note p+p{text-indent:.6em}
+  .keeper-note .keeper-sign{margin-right:.32em}
+}
+@media print{.keeper-note{transform:none;break-inside:avoid}}
+.trace-availability{margin:0 0 12px;color:#705239;font-size:1rem;line-height:1.7}
