@@ -23,15 +23,15 @@ export const artifactsEn = [
     summary: 'The camera can seal an entire scene inside a photograph. It can trap both the photographer and the person in the picture.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',
-    source: 'The previous owner left the camera and a set of old photographs. Inside the lining of the leather case, the Cabinet found a photographer’s notebook.',
+    source: 'The previous owner gave the Cabinet the camera, a set of test photographs and an experiment log.',
     observations: [
       'According to the previous owner, this camera can seal everything in view inside a photograph. Both the photographer and the person being photographed can become trapped in the picture, unable to get out on their own.',
-      'After a photograph is taken, a dark symbol sometimes appears on a wall, on stone steps or beside a path. The previous owner recorded the same symbol in two places far apart.',
-      'Tucked into the notebook were four sketches, each headed by a different symbol. Each sketch shows where to take the photograph, which way to point the camera and where the person should stand.'
+      'When the camera seals an area, its magic leaves dark symbols on walls, stone steps or paths. The same symbol has been recorded in two places far apart.',
+      'After each test, the previous owner sketched the symbols that appeared. By comparing those sketches with the test photos, the Cabinet found that the direction, bends and crossings of the lines varied with the camera’s position and angle. These patterns let us work out how to take the photos needed to break the seal.'
     ],
     rescue: [
-      'To free someone trapped in a photograph, the notebook calls for four new photos taken with this camera, one at each location. The original photograph does not count toward the four.',
-      'The shooting location may be different from the place where you found the symbol. Each photo will only work if you take it at the location and from the angle shown in the sketch.',
+      'To free someone trapped in a photograph, use this camera to take four new photos, one at each location. The original photograph does not count toward the four.',
+      'The symbol may appear far from the place you need to photograph. Each photo will only work if you use the location and camera angle given in the reconstruction.',
       'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'
     ]
   },
@@ -130,6 +130,7 @@ export const artifactsEn = [
 export const cluesEn = {
   gate: {
     number: '一', name: 'Beside the Magical Statue',
+    trace: 'Gate · Parallel sides, open at the base',
     lead: 'The subject’s left hand rests on the magical statue. The right fingertips touch the right edge of the image.',
     angle: 'Keep the statue on the left and the person on the right. Aim the camera at the point where the left hand touches the statue.',
     steps: [
@@ -141,6 +142,7 @@ export const cluesEn = {
   },
   cross: {
     number: '二', name: 'In Front of the Fountain',
+    trace: 'Cross · Two diagonals meet at the centre',
     lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
     angle: 'Face the fountain directly at eye level. Centre the person in front of the fountain.',
     steps: [
@@ -152,6 +154,7 @@ export const cluesEn = {
   },
   bridge: {
     number: '三', name: 'In Front of the Bronze Gate',
+    trace: 'Zigzag · A diagonal joins two parallel lines',
     lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
     angle: 'Face the bronze gate directly at eye level. Centre the person in front of the gate.',
     steps: [
@@ -163,6 +166,7 @@ export const cluesEn = {
   },
   return: {
     number: '四', name: 'In Front of the Group of Statues',
+    trace: 'Closed path · Three lines form a triangle',
     lead: 'The left fingertips touch the left edge of the image. The right hand holds the trapped person’s old photograph in place.',
     angle: 'Face the old photograph directly, with the group of statues in the background. Keep the person on the left and the old photograph on the right.',
     steps: [
