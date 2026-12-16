@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-6';
-import { artifacts, clues } from './research-data.js?v=c017-6';
-import { initLanguage, localize } from './i18n.js?v=c017-6';
-import { bindExperiment } from './experiment.js?v=c017-6';
-import { createFieldLog } from './field-log.js?v=c017-6';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-7';
+import { artifacts, clues } from './research-data.js?v=c017-7';
+import { initLanguage, localize } from './i18n.js?v=c017-7';
+import { bindExperiment } from './experiment.js?v=c017-7';
+import { createFieldLog } from './field-log.js?v=c017-7';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -49,18 +49,18 @@ function revealConnection() {
 
 function traceMarkup() {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>照着现场的样子画出一个符号，点击「检索符号」。每次只显示一个地点的拍摄方法。查齐四种符号后，就能查看四张照片的连接图。</p></div>
+    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>本馆把手记里的草图和旁注按符号归档。画出一个符号，点击「检索符号」，就能查到对应的那一页。查齐四种符号后，可查看照片连接图。</p></div>
     <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
         <div class="drawing-top"><span>符号绘制区</span><button type="button" id="mode-toggle" class="text-button">改用点阵描摹</button></div>
-        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>请在这里画出现场的符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
+        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>请画出找到的符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
         <p class="drawing-help" id="drawing-help">请按原来的方向把符号画完整，笔顺不限。</p>
         <button type="button" class="text-button" id="new-stroke" hidden>另起一笔</button>
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">检索符号</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">尚未提交符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>查到符号后，这里会说明人站在哪里、双手怎么放，以及从哪个角度拍。</p><p class="clue-note">再次检索同一个符号，可以重看这份记录，已查到的符号数量不变。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>这里会显示手记中的草图和旁注，说明去哪里拍、人怎么站、双手怎么放。</p><p class="clue-note">再次检索同一个符号，可以重看这份记录，已查到的符号数量不变。</p></aside>
     </div>
   </section>`;
 }
@@ -127,9 +127,9 @@ function poseFigure(id) {
 
 function showClue(id) {
   const clue = clues[id];
-  return `${sigil(id)}<p class="eyebrow">C–017 · FIELD NOTES</p>
+  return `${sigil(id)}<p class="eyebrow">C–017 · NOTEBOOK</p>
     <h3>${escapeText(clue.name)}</h3>
-    <p class="clue-location">对应地点：${escapeText(clue.location)}</p>
+    <p class="clue-location">摘自前任持有者的拍摄手记</p>
     <p class="clue-pose">${escapeText(clue.lead)}</p>
     ${poseFigure(id)}
     <h4>地点与取景角度</h4><p>${escapeText(clue.angle)}</p>
@@ -150,11 +150,11 @@ function rescueDiagram() {
   return `<figure class="rescue-diagram" aria-labelledby="rescue-diagram-title">
     <div class="diagram-heading">
       <div><p class="eyebrow">C–017 · CONNECTION STUDY</p><h3 id="rescue-diagram-title">四张新照片的连接示意</h3></div>
-      <span>横向构图 / 每张一位新入镜者</span>
+      <span>四个地点各拍一张，每张只拍一人</span>
     </div>
-    <p class="diagram-condition"><strong>生效条件</strong> 每张新照须在发现相应符号的原地，按取景记录所示的角度拍摄。图中人物均为背面示意，红圈标出双手的位置。</p>
+    <p class="diagram-condition"><strong>生效条件</strong> 每张照片须在手记指定的地点，按草图所示的角度拍摄。图中人物背对镜头，红圈标出双手的位置。</p>
     <p class="diagram-scroll-hint">窄屏可左右滑动图示，查看完整连接顺序。</p>
-    <div class="diagram-scroll" role="region" aria-label="四张新照片横向连接示意，可左右滚动" tabindex="0">
+    <div class="diagram-scroll" role="region" aria-label="四张新照片从左到右的排列顺序，可左右滚动" tabindex="0">
       <svg class="rescue-chain field-drawing" viewBox="0 0 1254 354" role="img" aria-labelledby="rescue-chain-title rescue-chain-desc">
         <title id="rescue-chain-title">四张新照片从魔法雕像连接至原位旧照片</title>
         <desc id="rescue-chain-desc">第一张在魔法雕像旁，左手扶雕像，右手贴画面右缘。第二张在喷泉前，第三张在青铜大门前，左右手分别贴画面的左右边缘。第四张在众人雕像前，左手贴画面左缘，右手在原位扶住被封印者的旧照。相邻照片的手指在接缝处对齐。</desc>
@@ -338,15 +338,15 @@ function bindTrace() {
     const result = recognize(strokes);
     if (!result) {
       panel.innerHTML = emptyPanel;
-      setStatus(strokes.length ? '没找到相同的符号。请清空后按现场看到的方向重新画一遍。' : '描摹区域为空。请先绘制现场符号。','error');
+      setStatus(strokes.length ? '手记里没有找到相同的符号。请清空后按原来的方向重新画一遍。' : '请先在框内画出找到的符号。','error');
       return;
     }
     const firstVisit = fieldLog.record(result.id);
     panel.innerHTML = showClue(result.id);
     $('#clue-progress').innerHTML = progressMarkup();
     revealConnection();
-    const message = !firstVisit ? '该符号已核对，以下为原记录。'
-      : fieldLog.complete ? '四种符号均已核对，可查阅照片连接图。' : '已找到该处的拍摄方法。';
+    const message = !firstVisit ? '这个符号已查过，现重新显示对应的手记页。'
+      : fieldLog.complete ? '四种符号均已核对，可查阅照片连接图。' : '已找到对应的手记页。';
     setStatus(message,'success');
     if (window.innerWidth < 761) $('#clue-panel').scrollIntoView({block:'start'});
   });

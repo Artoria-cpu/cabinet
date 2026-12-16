@@ -23,15 +23,15 @@ export const artifactsEn = [
     summary: 'The camera can seal an entire scene inside a photograph. It can trap both the photographer and the person in the picture.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',
-    source: 'The previous owner left the camera along with photographs and notes on how each one was taken.',
+    source: 'The previous owner left the camera and a set of old photographs. Inside the lining of the leather case, the Cabinet found a photographer’s notebook.',
     observations: [
       'According to the previous owner, this camera can seal everything in view inside a photograph. Both the photographer and the person being photographed can become trapped in the picture, unable to get out on their own.',
-      'After a picture is taken, a dark symbol sometimes appears on a nearby wall, on the base of a statue or beside a path. The same symbol is drawn on the white border of the original print.',
-      'Each symbol identifies a location. Draw the symbol you found in the box below to see how to take the photograph at that spot.'
+      'After a photograph is taken, a dark symbol sometimes appears on a wall, on stone steps or beside a path. The previous owner recorded the same symbol in two places far apart.',
+      'Tucked into the notebook were four sketches, each headed by a different symbol. Each sketch shows where to take the photograph, which way to point the camera and where the person should stand.'
     ],
     rescue: [
-      'The previous owner described a way to free someone trapped in a photograph. Use this camera to take four new horizontal photos, one at each location. The original photograph does not count toward the four.',
-      'At each location, look up the symbol you find there. The photo will only work if you take it at that exact spot, from the angle shown in the instructions.',
+      'To free someone trapped in a photograph, the notebook calls for four new photos taken with this camera, one at each location. The original photograph does not count toward the four.',
+      'The shooting location may be different from the place where you found the symbol. Each photo will only work if you take it at the location and from the angle shown in the sketch.',
       'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'
     ]
   },
@@ -129,49 +129,46 @@ export const artifactsEn = [
 
 export const cluesEn = {
   gate: {
-    number: '一', name: 'Beside the Magical Statue', location: 'The gate-shaped mark beside the magical statue',
+    number: '一', name: 'Beside the Magical Statue',
     lead: 'The subject’s left hand rests on the magical statue. The right fingertips touch the right edge of the image.',
-    angle: 'The original print is horizontal, with the statue on the left and the subject on the right. The lens faces the point where the left hand touches the statue.',
+    angle: 'Keep the statue on the left and the person on the right. Aim the camera at the point where the left hand touches the statue.',
     steps: [
       'The subject rests the left hand on the statue and extends the right arm towards the right edge of the image.',
-      'The photographer checks that the right fingertips just touch the right edge of the viewfinder and that the whole hand remains visible.',
-      'After the exposure, the gate symbol is copied onto the white border of the print.'
+      'The photographer checks that the right fingertips just touch the right edge of the viewfinder and that the whole hand remains visible.'
     ],
     arrangement: 'Place this print at the far left. Line up the hand on its right edge with the hand on the left edge of the second print.',
     note: 'The point of contact between the left hand and the statue must be clearly visible.'
   },
   cross: {
-    number: '二', name: 'In Front of the Fountain', location: 'The X-shaped mark in front of the fountain',
+    number: '二', name: 'In Front of the Fountain',
     lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
-    angle: 'Landscape format, with the lens level and facing the fountain directly. The original print shows the subject centred in front of the fountain.',
+    angle: 'Face the fountain directly at eye level. Centre the person in front of the fountain.',
     steps: [
       'The subject extends both arms to the sides, keeping the hands at the same height.',
-      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.',
-      'After the exposure, the X symbol is copied onto the white border of the print.'
+      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.'
     ],
     arrangement: 'Place this print second. Line up the left hand with the right hand in the first print and the right hand with the left hand in the third.',
     note: 'There should be no gap between the fingertips and either edge. All fingers must remain fully visible.'
   },
   bridge: {
-    number: '三', name: 'In Front of the Bronze Gate', location: 'The Z-shaped mark in front of the bronze gate',
+    number: '三', name: 'In Front of the Bronze Gate',
     lead: 'The left fingertips touch the left edge of the image and the right fingertips touch the right edge.',
-    angle: 'Landscape format, with the lens level and facing the bronze gate directly. The original print shows the subject centred in front of the gate.',
+    angle: 'Face the bronze gate directly at eye level. Centre the person in front of the gate.',
     steps: [
       'The subject extends both arms to the sides, keeping the hands at the same height.',
-      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.',
-      'After the exposure, the Z symbol is copied onto the white border of the print.'
+      'The photographer adjusts the framing until the fingertips on both sides just touch the edges of the viewfinder.'
     ],
     arrangement: 'Place this print third. Line up the left hand with the right hand in the second print and the right hand with the left hand in the fourth.',
     note: 'There should be no gap between the fingertips and either edge. All fingers must remain fully visible.'
   },
   return: {
-    number: '四', name: 'In Front of the Group of Statues', location: 'The triangular mark in front of the group of statues',
+    number: '四', name: 'In Front of the Group of Statues',
     lead: 'The left fingertips touch the left edge of the image. The right hand holds the trapped person’s old photograph in place.',
-    angle: 'Landscape format, with the lens facing the old photograph directly. The diagram places the group of statues in the background, the subject on the left and the old photograph on the right.',
+    angle: 'Face the old photograph directly, with the group of statues in the background. Keep the person on the left and the old photograph on the right.',
     steps: [
       'The subject stands in front of the statues and holds the old photograph in place by its edge with the right hand, leaving the portrait visible.',
       'The subject extends the left arm to the left. The photographer checks that the left fingertips just touch the left edge of the viewfinder.',
-      'The subject and the old photograph must both be clearly visible. After the exposure, the triangle is copied onto the white border of the new print.'
+      'The subject and the old photograph must both be clearly visible.'
     ],
     arrangement: 'Place this print at the far right. Line up the left hand with the right hand in the third print. The old photograph already appears in the fourth shot, so use only the four new prints.',
     note: 'The old photograph must stay exactly where it is. Never take it down or move it.'
