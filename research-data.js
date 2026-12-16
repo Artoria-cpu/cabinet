@@ -19,7 +19,7 @@ export const artifacts = [
     annotation: '单独存放于干燥匣内。每次开启前记录环境湿度，不以该物件作为其他实验的计时依据。'
   },
   {
-    id: 'camera', number: 'C–017', name: '留影相机', position: '50% 0%',
+    id: 'camera', number: 'C-027', name: '留影相机', position: '50% 0%',
     summary: '这台相机能把人封入照片，也能拍下过去发生的事。',
     status: '持续研究',
     material: '折叠式暗箱、皮革包覆、金属镜头组件、即时成像相纸',

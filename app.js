@@ -1,9 +1,10 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-11';
-import { artifacts, clues } from './research-data.js?v=c017-11';
-import { initLanguage, localize } from './i18n.js?v=c017-11';
-import { bindExperiment } from './experiment.js?v=c017-11';
-import { createFieldLog } from './field-log.js?v=c017-11';
+import { SYMBOLS, recognize } from './recognizer.js?v=c027-12';
+import { artifacts, clues } from './research-data.js?v=c027-12';
+import { initLanguage, localize } from './i18n.js?v=c027-12';
+import { bindExperiment } from './experiment.js?v=c027-12';
+import { createFieldLog } from './field-log.js?v=c027-12';
 
+const cameraNumber = artifacts.find(item => item.id === 'camera').number;
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
 const $ = selector => document.querySelector(selector);
@@ -43,7 +44,7 @@ function revealConnection() {
       ${rescueDiagram()}
     </section>
     <section id="experiment" class="experiment" aria-labelledby="experiment-title"></section>`);
-  bindExperiment($('#experiment'));
+  bindExperiment($('#experiment'), cameraNumber);
   localize($('#record-view'));
 }
 
@@ -136,7 +137,7 @@ function poseFigure(id) {
 
 function showClue(id) {
   const clue = clues[id];
-  return `${sigil(id)}<p class="eyebrow">C–017 · RECONSTRUCTION</p>
+  return `${sigil(id)}<p class="eyebrow">${cameraNumber} · RECONSTRUCTION</p>
     <h3>${escapeText(clue.name)}</h3>
     <p class="clue-location">${escapeText(clue.trace)}</p>
     <p class="clue-pose">${escapeText(clue.lead)}</p>
@@ -158,7 +159,7 @@ function rescueDiagram() {
   ];
   return `<figure class="rescue-diagram" aria-labelledby="rescue-diagram-title">
     <div class="diagram-heading">
-      <div><p class="eyebrow">C–017 · CONNECTION STUDY</p><h3 id="rescue-diagram-title">四张新照片的连接示意</h3></div>
+      <div><p class="eyebrow">${cameraNumber} · CONNECTION STUDY</p><h3 id="rescue-diagram-title">四张新照片的连接示意</h3></div>
       <span>四个地点各拍一张，每张只拍一人</span>
     </div>
     <p class="diagram-condition"><strong>生效条件</strong> 每张照片须在推算出的地点，按示意图中的角度拍摄。图中人物背对镜头，红圈标出双手的位置。</p>

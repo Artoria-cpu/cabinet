@@ -19,7 +19,7 @@ export const artifactsEn = [
     annotation: 'Store separately in a dry case. Record ambient humidity before opening. Do not use this object to time other experiments.'
   },
   {
-    id: 'camera', number: 'C–017', name: 'The Image-Retaining Camera', position: '50% 0%',
+    id: 'camera', number: 'C-027', name: 'The Image-Retaining Camera', position: '50% 0%',
     summary: 'This camera can trap people in photographs and take pictures of the past.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',

@@ -1,6 +1,6 @@
-import { artifacts, clues } from './research-data.js?v=c017-11';
-import { artifactsEn, cluesEn } from './research-en.js?v=c017-11';
-import { uiEnglish } from './ui-en.js?v=c017-11';
+import { artifacts, clues } from './research-data.js?v=c027-12';
+import { artifactsEn, cluesEn } from './research-en.js?v=c027-12';
+import { uiEnglish } from './ui-en.js?v=c027-12';
 
 const englishLookup = new Map(Object.entries(uiEnglish));
 const structuralFields = new Set(['id', 'number', 'position', 'image']);
@@ -32,7 +32,7 @@ export function translateText(value, language = 'en') {
       [/^藏品图像 · (.+)$/, match => `Collection image · ${match[1]}`],
       [/^藏品 (.+)$/, match => `Object ${match[1]}`],
       [/^新照片 (\d+)$/, match => `New photo ${match[1]}`],
-      [/^C–017 · 实验附录 ([一二三四])$/, match => `C–017 · Research addendum ${appendixNumbers[match[1]]}`],
+      [/^C-027 · 实验附录 ([一二三四])$/, match => `C-027 · Research addendum ${appendixNumbers[match[1]]}`],
       [/^匹配成功。已调出实验附录([一二三四])的拍摄与排列方法。$/, match => `Match found. Addendum ${appendixNumbers[match[1]]}: shooting and arrangement instructions.`],
       [/^(.+?) (.+) · 未竟藏馆研究档案$/, match => `${match[1]} ${lookup(match[2])} · The Unfinished Cabinet`]
     ];
