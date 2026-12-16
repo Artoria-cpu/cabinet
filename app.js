@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-10';
-import { artifacts, clues } from './research-data.js?v=c017-10';
-import { initLanguage, localize } from './i18n.js?v=c017-10';
-import { bindExperiment } from './experiment.js?v=c017-10';
-import { createFieldLog } from './field-log.js?v=c017-10';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-11';
+import { artifacts, clues } from './research-data.js?v=c017-11';
+import { initLanguage, localize } from './i18n.js?v=c017-11';
+import { bindExperiment } from './experiment.js?v=c017-11';
+import { createFieldLog } from './field-log.js?v=c017-11';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -69,7 +69,7 @@ function traceMarkup(note) {
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">开始推算</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">等待绘制符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RECONSTRUCTION</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>拍照提示</h3><p>识别出符号后，这里会显示去哪里拍、从哪个角度拍，以及被拍的人怎么站。</p><p class="clue-note">重画同一个符号可以复看结果，不会重复计数。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RECONSTRUCTION</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>拍照提示</h3><p>识别出符号后，这里会显示这张照片的拍摄条件。</p><p class="clue-note">重画同一个符号可以复看结果，不会重复计数。</p></aside>
     </div>
   </section>`;
 }

@@ -6,7 +6,7 @@ export const uiEnglish = {
   "描摹下一个符号": "Trace the next symbol",
   "该符号已解析，再次显示原推算结果。": "This symbol has already been analysed. Its earlier result is shown again.",
   "四种符号均已解析，可查看照片连接图和影像比对实验。": "All four symbols have been analysed. The connection diagram and photographic experiments are now available.",
-  "识别出符号后，这里会显示去哪里拍、从哪个角度拍，以及被拍的人怎么站。": "Once the symbol is recognised, you’ll see where to take the photo, which angle to use and how to pose.",
+  "识别出符号后，这里会显示这张照片的拍摄条件。": "Once the symbol is recognised, you’ll see the conditions for this photo.",
   "已识别符号，请查看拍照提示。": "Symbol recognised. See the photo instructions.",
   "影像比对实验": "Photographic Experiments",
   "模因效应观察记录": "Observations on the Memetic Effect",

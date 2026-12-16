@@ -32,12 +32,12 @@ export const artifactsEn = [
     ],
     keeperNote: [
       'I made the little tool below to help free anyone trapped by this camera. Start by looking for magical symbols near the spot where the photograph appeared.',
-      'Draw the symbol in the box just as you found it, then select “Reconstruct”. The tool will show you where to go, which way to point the camera and where to place your hands.',
+      'Draw the symbol in the box just as you found it, then select “Reconstruct”. The tool will show you how to take the photo.',
       'Each symbol reveals how to take just one photo. To free the person in the picture, find all four symbols and take four new photographs.'
     ],
     rescue: [
       'To free someone trapped in a photograph, use this camera to take four new photos, one at each location. The original photograph does not count toward the four.',
-      'We compared the test photographs with the symbols drawn in the experiment log. From the lines, bends and crossings in a symbol, we can work out where to take the photo, which way to point the camera and how the person should pose.',
+      'We compared the test photographs with the symbols drawn in the experiment log. From the lines, bends and crossings in the symbols, we can work out the conditions for each of the four photographs.',
       'To get the photo instructions, draw the symbol you found in the box below and select “Reconstruct”. Each symbol gives you instructions for one photo.',
       'The symbol may appear far from the place you need to photograph. Each photo will only work if you use the location and camera angle given in the reconstruction.',
       'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'
