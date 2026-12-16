@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c027-12';
-import { artifacts, clues } from './research-data.js?v=c027-12';
-import { initLanguage, localize } from './i18n.js?v=c027-12';
-import { bindExperiment } from './experiment.js?v=c027-12';
-import { createFieldLog } from './field-log.js?v=c027-12';
+import { SYMBOLS, recognize } from './recognizer.js?v=c027-13';
+import { artifacts, clues } from './research-data.js?v=c027-13';
+import { initLanguage, localize } from './i18n.js?v=c027-13';
+import { bindExperiment } from './experiment.js?v=c027-13';
+import { createFieldLog } from './field-log.js?v=c027-13';
 
 const cameraNumber = artifacts.find(item => item.id === 'camera').number;
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);

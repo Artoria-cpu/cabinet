@@ -1,4 +1,4 @@
-import { localize } from './i18n.js?v=c027-12';
+import { localize } from './i18n.js?v=c027-13';
 
 // The printed and digital editions use the same full-resolution pair.
 // Each strip is 1024 × 512. No runtime masking or extra layers are needed.

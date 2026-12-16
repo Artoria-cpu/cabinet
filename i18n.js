@@ -1,6 +1,6 @@
-import { artifacts, clues } from './research-data.js?v=c027-12';
-import { artifactsEn, cluesEn } from './research-en.js?v=c027-12';
-import { uiEnglish } from './ui-en.js?v=c027-12';
+import { artifacts, clues } from './research-data.js?v=c027-13';
+import { artifactsEn, cluesEn } from './research-en.js?v=c027-13';
+import { uiEnglish } from './ui-en.js?v=c027-13';
 
 const englishLookup = new Map(Object.entries(uiEnglish));
 const structuralFields = new Set(['id', 'number', 'position', 'image']);
@@ -44,24 +44,25 @@ export function translateText(value, language = 'en') {
   return translated === undefined ? value : value.replace(text, () => translated);
 }
 
-let currentLanguage = 'zh';
+const languageKey = 'cabinet-ui-language';
+let currentLanguage = 'en';
 const originalTexts = new WeakMap();
 const originalAttributes = new WeakMap();
 
-function translateNode(node) {
+function translateNode(node, sources) {
   let saved = originalTexts.get(node);
-  if (!saved || node.nodeValue !== saved.rendered) saved = { source: node.nodeValue };
+  if (!saved || node.nodeValue !== saved.rendered) saved = { source: sources?.get(node.nodeValue) ?? node.nodeValue };
   saved.rendered = translateText(saved.source, currentLanguage);
   if (node.nodeValue !== saved.rendered) node.nodeValue = saved.rendered;
   originalTexts.set(node, saved);
 }
 
-function translateAttribute(element, name) {
+function translateAttribute(element, name, sources) {
   const value = element.getAttribute(name);
   if (value === null) return;
   const attributes = originalAttributes.get(element) || {};
   let saved = attributes[name];
-  if (!saved || value !== saved.rendered) saved = { source: value };
+  if (!saved || value !== saved.rendered) saved = { source: sources?.get(value) ?? value };
   saved.rendered = translateText(saved.source, currentLanguage);
   if (value !== saved.rendered) element.setAttribute(name, saved.rendered);
   attributes[name] = saved;
@@ -69,20 +70,20 @@ function translateAttribute(element, name) {
 }
 
 // Translate existing nodes so switching languages preserves canvas strokes and results.
-export function localize(root = document.body) {
+export function localize(root = document.body, sources) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: node => node.parentElement?.closest('script,style,noscript,[data-no-translate]')
       ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
   });
-  while (walker.nextNode()) translateNode(walker.currentNode);
+  while (walker.nextNode()) translateNode(walker.currentNode, sources);
   root.querySelectorAll('[aria-label],[alt],[title],[placeholder]').forEach(element => {
     if (!element.closest('[data-no-translate]')) {
       ['aria-label', 'alt', 'title', 'placeholder'].forEach(name => translateAttribute(element, name));
     }
   });
   const title = document.querySelector('title')?.firstChild;
-  if (title) translateNode(title);
-  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(element => translateAttribute(element, 'content'));
+  if (title) translateNode(title, sources);
+  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(element => translateAttribute(element, 'content', sources));
   document.documentElement.lang = currentLanguage === 'en' ? 'en' : 'zh-CN';
   document.querySelectorAll('[data-language]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage));
@@ -90,13 +91,16 @@ export function localize(root = document.body) {
 }
 
 export function initLanguage() {
-  try { currentLanguage = localStorage.getItem('cabinet-language') === 'en' ? 'en' : 'zh'; } catch { currentLanguage = 'zh'; }
+  try { currentLanguage = localStorage.getItem(languageKey) === 'zh' ? 'zh' : 'en'; } catch { currentLanguage = 'en'; }
   document.querySelectorAll('[data-language]').forEach(button => {
     button.addEventListener('click', () => {
       currentLanguage = button.dataset.language === 'en' ? 'en' : 'zh';
-      try { localStorage.setItem('cabinet-language', currentLanguage); } catch { /* The switch also works when browser storage is unavailable. */ }
+      try { localStorage.setItem(languageKey, currentLanguage); } catch { /* The switch also works when browser storage is unavailable. */ }
       localize();
     });
   });
-  localize();
+  // Only the static opening page is authored in English. Seed its original
+  // strings once so subsequent toggles also work for Chinese-rendered records.
+  const homeSources = new Map(Object.entries(uiEnglish).map(([zh, en]) => [en, zh]));
+  localize(document.body, homeSources);
 }
