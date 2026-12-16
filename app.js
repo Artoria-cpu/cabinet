@@ -1,8 +1,8 @@
-import { SYMBOLS, recognize } from './recognizer.js?v=c017-5';
-import { artifacts, clues } from './research-data.js?v=c017-5';
-import { initLanguage, localize } from './i18n.js?v=c017-5';
-import { bindExperiment } from './experiment.js?v=c017-5';
-import { createFieldLog } from './field-log.js?v=c017-5';
+import { SYMBOLS, recognize } from './recognizer.js?v=c017-6';
+import { artifacts, clues } from './research-data.js?v=c017-6';
+import { initLanguage, localize } from './i18n.js?v=c017-6';
+import { bindExperiment } from './experiment.js?v=c017-6';
+import { createFieldLog } from './field-log.js?v=c017-6';
 
 const fieldLog = createFieldLog(SYMBOLS.map(symbol => symbol.id), () => sessionStorage);
 
@@ -49,18 +49,18 @@ function revealConnection() {
 
 function traceMarkup() {
   return `<section id="trace" class="trace-section" aria-labelledby="trace-title">
-    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>每次描摹一种现场符号，可查阅一份对应的取景记录。四种符号均核对后，可查阅照片连接图。</p></div>
+    <div class="trace-heading"><p class="eyebrow">INDEX OF RESIDUAL SIGNS</p><h2 id="trace-title">残留符号检索</h2><p>照着现场的样子画出一个符号，点击「检索符号」。每次只显示一个地点的拍摄方法。查齐四种符号后，就能查看四张照片的连接图。</p></div>
     <div class="field-progress" id="clue-progress" role="status" aria-atomic="true">${progressMarkup()}</div>
     <div class="trace-layout">
       <div class="drawing-panel">
-        <div class="drawing-top"><span>现场痕迹摹本</span><button type="button" id="mode-toggle" class="text-button">改用点阵描摹</button></div>
-        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>请描摹现场符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
-        <p class="drawing-help" id="drawing-help">一次提交一个符号。保留原有朝向与完整轮廓，笔顺不限。</p>
+        <div class="drawing-top"><span>符号绘制区</span><button type="button" id="mode-toggle" class="text-button">改用点阵描摹</button></div>
+        <div class="drawing-surface" id="drawing-surface"><canvas id="sigil-canvas" width="600" height="400" aria-label="符号手绘区，使用鼠标或手指绘制；键盘用户可切换到点阵描摹"></canvas><div class="canvas-placeholder" id="canvas-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8H8v12m36-12h12v12M8 44v12h12m24 0h12V44M26 32h12M32 26v12"/></svg><p>请在这里画出现场的符号</p></div><div id="dot-grid" class="dot-grid" hidden role="group" aria-label="九点描摹网格"></div></div>
+        <p class="drawing-help" id="drawing-help">请按原来的方向把符号画完整，笔顺不限。</p>
         <button type="button" class="text-button" id="new-stroke" hidden>另起一笔</button>
         <div class="drawing-actions"><button type="button" class="text-button" id="undo-drawing">撤回一笔</button><button type="button" class="text-button" id="clear-drawing">清空</button><button type="button" class="button primary" id="recognize">检索符号</button></div>
         <p class="recognition-status" id="recognition-status" role="status" aria-live="polite">尚未提交符号。</p>
       </div>
-      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>对应条目载有地点特征、取景角度及入镜者的姿势。</p><p class="clue-note">重复检索同一符号可复阅原记录，不另计数。</p></aside>
+      <aside class="clue-panel" id="clue-panel" aria-live="polite" aria-atomic="true"><p class="eyebrow">RESEARCH CROSS-REFERENCE</p><div class="unmatched-seal" aria-hidden="true">✧</div><h3>检索结果</h3><p>查到符号后，这里会说明人站在哪里、双手怎么放，以及从哪个角度拍。</p><p class="clue-note">再次检索同一个符号，可以重看这份记录，已查到的符号数量不变。</p></aside>
     </div>
   </section>`;
 }
@@ -329,7 +329,7 @@ function bindTrace() {
     dotMode = !dotMode;
     clearDrawing();$('#dot-grid').hidden = !dotMode;
     $('#mode-toggle').textContent = dotMode ? '改用自由手绘' : '改用点阵描摹';
-    $('#drawing-help').textContent = dotMode ? '依次点击各点连线；需要抬笔时，点击“另起一笔”。' : '一次提交一个符号。保留原有朝向与完整轮廓，笔顺不限。';
+    $('#drawing-help').textContent = dotMode ? '依次点击各点连线；需要抬笔时，点击“另起一笔”。' : '请按原来的方向把符号画完整，笔顺不限。';
     $('#new-stroke').hidden = !dotMode;
     setStatus(dotMode ? '点阵支持鼠标、触屏，以及键盘 Tab / Enter 操作。' : '尚未提交符号。');
     draw();
@@ -338,7 +338,7 @@ function bindTrace() {
     const result = recognize(strokes);
     if (!result) {
       panel.innerHTML = emptyPanel;
-      setStatus(strokes.length ? '未找到匹配条目。请清空后重画，保留符号的完整轮廓与原有朝向。' : '描摹区域为空。请先绘制现场符号。','error');
+      setStatus(strokes.length ? '没找到相同的符号。请清空后按现场看到的方向重新画一遍。' : '描摹区域为空。请先绘制现场符号。','error');
       return;
     }
     const firstVisit = fieldLog.record(result.id);
@@ -346,7 +346,7 @@ function bindTrace() {
     $('#clue-progress').innerHTML = progressMarkup();
     revealConnection();
     const message = !firstVisit ? '该符号已核对，以下为原记录。'
-      : fieldLog.complete ? '四种符号均已核对，可查阅照片连接图。' : '已查得对应的取景记录。';
+      : fieldLog.complete ? '四种符号均已核对，可查阅照片连接图。' : '已找到该处的拍摄方法。';
     setStatus(message,'success');
     if (window.innerWidth < 761) $('#clue-panel').scrollIntoView({block:'start'});
   });

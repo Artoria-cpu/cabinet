@@ -20,18 +20,19 @@ export const artifactsEn = [
   },
   {
     id: 'camera', number: 'C–017', name: 'The Image-Retaining Camera', position: '50% 0%',
-    summary: 'Can seal a photographed area inside a photograph, trapping either the photographer or the subject.',
+    summary: 'The camera can seal an entire scene inside a photograph. It can trap both the photographer and the person in the picture.',
     status: 'Research ongoing',
     material: 'Folding camera body, leather covering, metal lens assembly, instant photographic paper',
-    source: 'Left by the previous owner. The Cabinet has catalogued the accompanying photographs and location notes by symbol.',
+    source: 'The previous owner left the camera along with photographs and notes on how each one was taken.',
     observations: [
-      'According to the previous owner’s notes, the camera can seal the scene visible through its viewfinder inside a photograph. Both the subject and the photographer may become trapped in the image, unable to leave unaided.',
-      'After an exposure, a dark symbol sometimes appears on a nearby wall, the base of a statue or the edge of a path.',
-      'A comparison of the prints with the location notes shows that each symbol on a white border matches a mark at the site. The index below uses the orientation and gaps in each mark to retrieve the corresponding framing diagram.'
+      'According to the previous owner, this camera can seal everything in view inside a photograph. Both the photographer and the person being photographed can become trapped in the picture, unable to get out on their own.',
+      'After a picture is taken, a dark symbol sometimes appears on a nearby wall, on the base of a statue or beside a path. The same symbol is drawn on the white border of the original print.',
+      'Each symbol identifies a location. Draw the symbol you found in the box below to see how to take the photograph at that spot.'
     ],
     rescue: [
-      'The notes specify four new landscape photographs, one for each symbol. Each photograph is effective only at the spot where the corresponding mark was found, with the subject positioned and the camera angled as shown in the diagram.',
-      'Each photograph requires one new subject and a separate photographer. The diagrams refer to the subject’s own left and right hands. The edges are those seen through the viewfinder.'
+      'The previous owner described a way to free someone trapped in a photograph. Use this camera to take four new horizontal photos, one at each location. The original photograph does not count toward the four.',
+      'At each location, look up the symbol you find there. The photo will only work if you take it at that exact spot, from the angle shown in the instructions.',
+      'Have someone else take each photo with just one person in view. The person in the photo should stand as shown, with their hands at the red circles. Each diagram shows the person from behind, with their left hand on the left and their right hand on the right.'
     ]
   },
   {
